@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Médecin - Doctor IA</title>
+  <link rel="stylesheet" href="rendez-vous_medecin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Barre latérale -->
+  <div class="sidebar">
+    <h2>Doctor IA</h2>
+    <ul>
+      <li><a href="#" class="active"><i class="fas fa-calendar-check"></i> Consulter calendrier</a></li>
+      <li><a href="consulter_dossiers.html"><i class="fas fa-folder-open"></i> Consulter dossiers patients</a></li>
+      <li><a href="creer_dossier.html"><i class="fas fa-file-medical"></i> Créer dossier patient</a></li>
+      <li><a href="messagerie.html"><i class="fas fa-comments"></i> Messagerie avec patient</a></li>
+      <li><a href="homepage.html" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="main-content">
+    <div class="calendar-header">
+      <button id="prevWeek"><i class="fas fa-chevron-left"></i></button>
+      <h1 id="weekTitle">Calendrier de la semaine</h1>
+      <button id="nextWeek"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <div class="calendar-container">
+      <table class="calendar">
+        <thead>
+          <tr id="calendar-header-row">
+            <th>Heure</th>
+            <!-- Les jours et dates seront injectés ici -->
+          </tr>
+        </thead>
+        <tbody id="calendar-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Bouton flottant IA -->
+  <button id="assistant-btn" class="assistant-btn" title="Assistant Doctor IA">
+    <i class="fas fa-robot"></i>
+  </button>
+
+  <!-- Chatbot (fenêtre cachée) -->
+  <div class="chatbot hidden" id="chatbot">
+    <div class="chat-header">
+      <span>Assistant Doctor IA 🤖</span>
+      <button class="close-chat" onclick="toggleChat()">&times;</button>
+    </div>
+    <div class="chat-body" id="chat-body">
+      <div class="bot-message">Bonjour Docteur 👨‍⚕️, comment puis-je vous aider aujourd’hui ?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="user-input" placeholder="Posez une question...">
+      <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- Fenêtre modale -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h3>Gestion du rendez-vous</h3>
+      <p>Que souhaitez-vous faire pour ce rendez-vous ?</p>
+      <div class="modal-buttons">
+        <button onclick="voirRendezVous()">Voir</button>
+        <button onclick="modifierRendezVous()">Modifier</button>
+        <button onclick="supprimerRendezVous()">Supprimer</button>
+      </div>
+      <button class="close-btn" onclick="fermerModal()">Fermer</button>
+    </div>
+  </div>
+
+<script>
+// ======== CALENDRIER ========
+const jours = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const heures = ["8h-9h","9h-10h","10h-11h","11h-12h","12h-13h","13h-14h","14h-15h","15h-16h","16h-17h","17h-18h"];
+
+let currentMonday = getMonday(new Date()); // lundi de la semaine actuelle
+
+function getMonday(d) {
+  d = new Date(d);
+  const day = d.getDay();
+  const diff = d.getDate() - day + (day === 0 ? -6 : 1); 
+  return new Date(d.setDate(diff));
+}
+
+function formatDate(d) {
+  const day = String(d.getDate()).padStart(2,'0');
+  const month = String(d.getMonth()+1).padStart(2,'0');
+  const year = d.getFullYear();
+  return `${day}/${month}/${year}`;
+}
+
+function renderCalendar(startDate) {
+  const headerRow = document.getElementById("calendar-header-row");
+  const body = document.getElementById("calendar-body");
+  headerRow.innerHTML = "<th>Heure</th>"; 
+  body.innerHTML = "";
+
+  // Ajout des jours + dates
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(startDate);
+    date.setDate(startDate.getDate() + i);
+    const th = document.createElement("th");
+    th.innerHTML = `${jours[i]}<br><small>${formatDate(date)}</small>`;
+    headerRow.appendChild(th);
+  }
+
+  // Génération du tableau des heures
+  heures.forEach(h => {
+    const row = document.createElement("tr");
+    const timeCell = document.createElement("td");
+    timeCell.textContent = h;
+    row.appendChild(timeCell);
+    for (let i = 0; i < 7; i++) {
+      const cell = document.createElement("td");
+      cell.classList.add("calendar-cell");
+      cell.addEventListener("click", () => ouvrirModal(jours[i], h));
+      row.appendChild(cell);
+    }
+    body.appendChild(row);
+  });
+
+  // Mise à jour du titre
+  const endDate = new Date(startDate);
+  endDate.setDate(startDate.getDate() + 6);
+  document.getElementById("weekTitle").textContent = 
+    `Semaine du ${formatDate(startDate)} au ${formatDate(endDate)}`;
+}
+
+// navigation semaine
+document.getElementById("prevWeek").addEventListener("click", () => {
+  currentMonday.setDate(currentMonday.getDate() - 7);
+  renderCalendar(currentMonday);
+});
+document.getElementById("nextWeek").addEventListener("click", () => {
+  currentMonday.setDate(currentMonday.getDate() + 7);
+  renderCalendar(currentMonday);
+});
+
+// initialisation
+renderCalendar(currentMonday);
+
+// ======== MODAL ========
+const modal = document.getElementById("modal");
+function ouvrirModal(jour, heure) {
+  modal.style.display = "flex";
+  modal.dataset.jour = jour;
+  modal.dataset.heure = heure;
+}
+function fermerModal() { modal.style.display = "none"; }
+function voirRendezVous() { alert(`Voir le rendez-vous du ${modal.dataset.jour} à ${modal.dataset.heure}`); }
+function modifierRendezVous() { alert(`Modifier le rendez-vous du ${modal.dataset.jour} à ${modal.dataset.heure}`); }
+function supprimerRendezVous() { alert(`Supprimer le rendez-vous du ${modal.dataset.jour} à ${modal.dataset.heure}`); }
+
+// ======== CHATBOT ========
+function sendMessage() {
+  const input = document.getElementById("user-input");
+  const chatBody = document.getElementById("chat-body");
+  const message = input.value.trim();
+  if (!message) return;
+
+  const userMsg = document.createElement("div");
+  userMsg.classList.add("user-message");
+  userMsg.textContent = message;
+  chatBody.appendChild(userMsg);
+
+  const botMsg = document.createElement("div");
+  botMsg.classList.add("bot-message");
+  botMsg.textContent = "Je note docteur, je vais analyser votre demande...";
+  chatBody.appendChild(botMsg);
+
+  input.value = "";
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+const chatbot = document.getElementById("chatbot");
+document.getElementById("assistant-btn").addEventListener("click", toggleChat);
+function toggleChat() { chatbot.classList.toggle("hidden"); }
+</script>
+</body>
+</html>

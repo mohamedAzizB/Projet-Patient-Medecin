@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Patient</title>
+     <script src='validation.js'></script>
+    <link rel="stylesheet" href="patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="icon">
+            <i class="fas fa-user-circle"></i>
+        </div>
+
+        <h1>Login</h1>
+        <form action="loginPatient.php" method="POST" onsubmit="return validateLoginForm()">
+            <h3>Email :</h3>
+            <input type="email" name="email" required>
+            
+            <h3>mot de passe :</h3>
+            <input type="password" name="password" required>
+            
+            <input type="submit" value="Login">
+        </form>
+
+        <h6>pas de compte? <a href="patient_account.html">sign in</a></h6>
+    </div>
+</body>
+</html>

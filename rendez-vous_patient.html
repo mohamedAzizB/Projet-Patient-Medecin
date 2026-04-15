@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rendez-vous Patient</title>
+    <link rel="stylesheet" href="rendez-vous_patient.css">
+</head>
+<body>
+    <!-- Barre latérale -->
+    <nav class="sidebar">
+        <h2 class="logo">Doctor<span>IA</span></h2>
+        <ul>
+            <li><a href="#" class="active">Prendre un rendez-vous</a></li>
+            <li><a href="Liste_rendez-vous_patient.html">Liste des rendez-vous</a></li>
+            <li><a href="messagerie_patient.html">Messagerie avec médecin</a></li>
+            <li><a href="fiche_patient.html">Fiche patient</a></li>
+            <li><a href="homepage.html" class="logout">⎋ Déconnexion</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="content">
+        <section class="intro">
+            <div class="doctor-container">
+                <img src="doctor.jpg" alt="Doctor IA" class="doctor-photo">
+                <div class="speech-bubble" id="speechBubble">
+                    Bonjour, je suis <strong>Doctor IA</strong> 🤖<br>
+                    Je suis à votre service.<br>
+                    Pour prendre un rendez-vous, écrivez ci-dessous ou parlez en activant le micro 🎤 !
+                </div>
+            </div>
+        </section>
+
+        <!-- Section chat -->
+        <section class="chat-section">
+            <h3>💬 Comment puis-je vous aider ?</h3>
+            <div class="chatbox">
+                <div class="messages" id="messages">
+                    <div class="bot-message">Bonjour ! Quel médecin souhaitez-vous consulter aujourd’hui ?</div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="userInput" placeholder="Écrivez votre message ici...">
+                    <button id="sendBtn">Envoyer</button>
+                    <button id="micBtn">🎤</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Animation barre latérale
+        const links = document.querySelectorAll('.sidebar ul li a');
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => link.style.transform = 'translateX(5px)');
+            link.addEventListener('mouseleave', () => link.style.transform = 'translateX(0px)');
+        });
+
+        // Chat simple
+        const sendBtn = document.getElementById('sendBtn');
+        const input = document.getElementById('userInput');
+        const messages = document.getElementById('messages');
+
+        sendBtn.addEventListener('click', () => {
+            const text = input.value.trim();
+            if (text !== "") {
+                const userMessage = document.createElement('div');
+                userMessage.className = 'user-message';
+                userMessage.textContent = text;
+                messages.appendChild(userMessage);
+
+                const botReply = document.createElement('div');
+                botReply.className = 'bot-message';
+                botReply.textContent = "Merci ! Je recherche le médecin correspondant à votre besoin...";
+                messages.appendChild(botReply);
+
+                input.value = "";
+                messages.scrollTop = messages.scrollHeight;
+            }
+        });
+
+        // 🎙️ Voix masculine réaliste de Doctor IA (une seule fois)
+        function speakDoctorIA() {
+            const message = "Bonjour, je suis Doctor IA. Je suis à votre service. Pour prendre un rendez-vous, écrivez ci-dessous ou parlez en activant le micro !";
+            const utterance = new SpeechSynthesisUtterance(message);
+            utterance.lang = 'fr-FR';
+            utterance.rate = 1;
+            utterance.pitch = 1;
+
+            // Sélection d'une voix masculine française si disponible
+            let voices = speechSynthesis.getVoices();
+
+            function setMaleVoice(voicesList) {
+                const maleVoice = voicesList.find(v => v.lang.startsWith('fr') && /male|homme/i.test(v.name)) 
+                                 || voicesList.find(v => v.lang.startsWith('fr')) 
+                                 || voicesList[0];
+                utterance.voice = maleVoice;
+                speechSynthesis.speak(utterance);
+            }
+
+            if (voices.length > 0) {
+                setMaleVoice(voices);
+            } else {
+                // Attente des voix
+                speechSynthesis.onvoiceschanged = function() {
+                    voices = speechSynthesis.getVoices();
+                    setMaleVoice(voices);
+                    // Supprimer l'événement pour éviter répétition
+                    speechSynthesis.onvoiceschanged = null;
+                };
+            }
+        }
+
+        window.addEventListener('load', speakDoctorIA);
+    </script>
+</body>
+</html>
