@@ -1,0 +1,205 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  background: #f4f7fb;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #004aad;
+  color: #fff;
+  height: 100vh;
+  position: fixed;
+  padding: 20px;
+}
+.sidebar h2 { text-align: center; }
+.sidebar ul { padding: 0; list-style: none; }
+.sidebar ul li { margin: 20px 0; }
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+  background: #0066cc;
+}
+
+/* Chat container */
+.chat-container {
+  display: flex;
+  margin-left: 280px;
+  height: 100vh;
+  width: calc(100% - 280px);
+}
+
+.chat-list {
+  width: 27%;
+  background: white;
+  padding: 15px;
+  margin-right: 10px; /* Ajout espace */
+  overflow-y: auto;
+  border-right: 1px solid #ddd;
+}
+
+.titre-med {
+  margin-left: 10px; /* Décalage mot "médecins" */
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #f1f4ff;
+  cursor: pointer;
+}
+.chat-item:hover { background: #e1eaff; }
+
+.chat-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+/* Chat box */
+.chat-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+}
+
+.chat-header {
+  background: #004aad;
+  color: white;
+  padding: 15px;
+}
+
+.messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.message {
+  padding: 10px;
+  border-radius: 10px;
+  margin: 10px 0;
+  max-width: 70%;
+}
+
+.message.me {
+  background: #004aad;
+  color: white;
+  align-self: flex-end;
+}
+
+.message.med {
+  background: #e5efff;
+  align-self: flex-start;
+}
+
+/* Input */
+.chat-input {
+  display: flex;
+  padding: 10px;
+  background: white;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input[type="text"] {
+  flex: 1;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+.chat-input button {
+  margin-left: 10px;
+  width: 45px;
+  height: 45px;
+  background: #004aad;
+  color: white;
+  border: none;
+  border-radius: 50%;
+}
+
+.file-btn {
+  font-size: 20px;
+  margin-right: 10px;
+  color: #004aad;
+  cursor: pointer;
+}
+
+/* Chatbot button */
+.assistant-btn {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #004aad;
+  color: white;
+  font-size: 26px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Mini chatbot window */
+.assistant-window {
+  position: fixed;
+  right: 20px;
+  bottom: 100px;
+  width: 280px;
+  height: 350px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+}
+
+.assistant-window.show {
+  display: flex;
+}
+
+.assistant-header {
+  background: #004aad;
+  color: white;
+  padding: 10px;
+  border-radius: 15px 15px 0 0;
+  text-align: center;
+}
+
+.assistant-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.ai-msg {
+  background: #e5efff;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.assistant-input {
+  padding: 10px;
+  border-top: 1px solid #ddd;
+}
+.assistant-input input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+

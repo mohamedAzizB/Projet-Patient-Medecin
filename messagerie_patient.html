@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messagerie Patient</title>
+  <link rel="stylesheet" href="messagerie_patient.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Doctor IA</h2>
+    <ul>
+      <li><a href="rendez-vous_patient.html"><i class="fas fa-calendar-check"></i> Mes rendez-vous</a></li>
+      <li><a class="active" href="#"><i class="fas fa-comments"></i> Messagerie</a></li>
+      <li><a href="fiche_patient.html"><i class="fas fa-user"></i> Fiche patient</a></li>
+      <li><a href="homepage.html"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+    </ul>
+  </div>
+
+  <!-- Chat container -->
+  <div class="chat-container">
+
+    <!-- Liste médecins -->
+    <div class="chat-list">
+      <h3 class="titre-med">Mes médecins</h3>
+
+      <div class="chat-item" onclick="openChat('Dr. Sarah Benali')">
+        <img src="med1.jpg">
+        <div>
+          <h4>Dr. Sarah Benali</h4>
+          <p>Bonjour, comment allez-vous ?</p>
+        </div>
+      </div>
+
+      <div class="chat-item" onclick="openChat('Dr. Marc Othmani')">
+        <img src="med2.jpg">
+        <div>
+          <h4>Dr. Marc Othmani</h4>
+          <p>Vos résultats sont prêts.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Zone de chat -->
+    <div class="chat-box">
+
+      <div class="chat-header">
+        <h4 id="med-name">Sélectionnez un médecin</h4>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="chat-input">
+        <input type="file" id="file-input" hidden>
+        <label for="file-input" class="file-btn"><i class="fas fa-paperclip"></i></label>
+
+        <input type="text" id="message-input" placeholder="Écrire un message...">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Chatbot Button -->
+  <button id="assistant-btn" class="assistant-btn"><i class="fas fa-robot"></i></button>
+
+  <!-- Mini Chatbot -->
+  <div id="assistant-window" class="assistant-window">
+    <div class="assistant-header">
+      <p>Assistant IA</p>
+    </div>
+
+    <div class="assistant-body">
+      <p class="ai-msg">Bonjour 👋 Comment puis-je vous aider ?</p>
+    </div>
+
+    <div class="assistant-input">
+      <input type="text" placeholder="Écrire...">
+    </div>
+  </div>
+
+<script>
+  function openChat(name) {
+    document.getElementById("med-name").innerText = name;
+
+    document.getElementById("messages").innerHTML = `
+      <div class="message med">Bonjour, comment puis-je vous aider ?</div>
+    `;
+  }
+
+  function sendMessage() {
+    let input = document.getElementById("message-input");
+    if (input.value.trim() === "") return;
+
+    let messages = document.getElementById("messages");
+    messages.innerHTML += `<div class="message me">${input.value}</div>`;
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  // Chatbot toggle
+  const btn = document.getElementById("assistant-btn");
+  const windowBot = document.getElementById("assistant-window");
+
+  btn.onclick = () => {
+    windowBot.classList.toggle("show");
+  };
+</script>
+
+</body>
+</html>

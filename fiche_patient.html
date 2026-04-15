@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Patient</title>
+    <link rel="stylesheet" href="fiche_patient.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Doctor IA</h2>
+    <ul>
+        <li><a href="rendez-vous_patient.html"><i class="fas fa-calendar-check"></i> Mes rendez-vous</a></li>
+        <li><a href="messagerie_patient.html"><i class="fas fa-comments"></i> Messagerie</a></li>
+        <li><a class="active" href="#"><i class="fas fa-user"></i> Fiche patient</a></li>
+        <li><a href="homepage.html"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+    </ul>
+</div>
+
+<!-- Content -->
+<div class="content">
+    <h1>Ma fiche personnelle</h1>
+
+    <form class="patient-form">
+
+        <div class="input-group">
+            <label>Nom complet</label>
+            <input type="text" value="Ahmed Talbi">
+        </div>
+
+        <div class="input-group">
+            <label>Date de naissance</label>
+            <input type="date" value="1998-07-14">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" value="ahmed.talbi@example.com">
+        </div>
+
+        <div class="input-group">
+            <label>Adresse</label>
+            <input type="text" value="Avenue Habib Bourguiba, Tunis">
+        </div>
+
+        <div class="input-group">
+            <label>Numéro de téléphone</label>
+            <input type="tel" value="+216 55 000 111">
+        </div>
+
+        <div class="input-group">
+            <label>Antécédents médicaux</label>
+            <textarea>Allergie aux antibiotiques, asthme léger.</textarea>
+        </div>
+
+        <button type="submit" class="save-btn">Enregistrer les modifications</button>
+    </form>
+</div>
+
+<!-- Chatbot -->
+<button id="assistant-btn" class="assistant-btn"><i class="fas fa-robot"></i></button>
+
+</body>
+</html>

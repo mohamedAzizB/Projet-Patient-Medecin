@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Patient</title>
+    <link rel="stylesheet" href="medecin_account.css">
+      <script src='validation.js'></script>
+</head>
+<body>
+    <div class="container">
+
+        <div class="left">
+            <h1 class="welcome-text">Bienvenue à l’espace medecin</h1>
+            <p class="welcome-subtext">Veuillez remplir ce formulaire pour créer un compte et accéder à toutes nos fonctionnalités.</p>
+        </div>
+
+
+        <div class="right">
+            <div class="form-box">
+                <img src="login-icon.png" alt="Connexion" class="icon"> 
+                <form action="enrMedecin.php" method="POST" onsubmit="return validateDoctorForm()">
+                    <label>Nom complet :</label>
+                    <input type="text" name="name">
+
+                    <label>Date de naissance :</label>
+                    <input type="date" name="dob">
+
+                    <label>Genre :</label>
+                    <div class="radio-group">
+                       Femme  <input type="radio" name="gender" id="F"> 
+                       Homme <input type="radio" name="gender" id="M"> 
+                    </div>
+
+                    <label>Numéro de téléphone :</label>
+                    <input type="tel" name="phone">
+
+                    <label>Adresse :</label>
+                    <input type="text" name="address">
+
+                    <label>Email :</label>
+                    <input type="email" name="email">
+
+                    <label>Spécialité médicale:</label>
+                     <div class="radio-group">
+                        Cardiologue<input type="radio" name="b1" id="Cardio"> 
+                        Dermatologue<input type="radio" name="b1" id="Dermato"> 
+                        Pédiatre<input type="radio" name="b1" id="Pedia"> 
+                        Ophtalmogue<input type="radio" name="b1" id="Ophtalmo"> 
+                        Dentiste<input type="radio" name="b1" id="Dentiste"> 
+                        Génécologue<input type="radio" name="b1" id="Géneco"> 
+                        Neurologue<input type="radio" name="b1" id="Neuro">
+                        ORL<input type="radio" name="b1" id="ORL">
+                        Rhumatologue<input type="radio" name="b1" id="Rhumato">
+                    </div>
+
+                    <label>Mot de passe :</label>
+                    <input type="password" name="password">
+e
+                    <label>Confirmer le mot de passe :</label>
+                    <input type="password" name="confirm_password">
+
+                    <label>Décrivez votre expérience en tant que médecin :</label>
+                    <textarea name="medical_conditions" placeholder="Décrivez votre expérience en tant que médecin ici..."></textarea>
+
+                    <div class="buttons">
+                        <input type="reset" value="Annuler">
+                        <input type="submit" value="Confirmer">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
